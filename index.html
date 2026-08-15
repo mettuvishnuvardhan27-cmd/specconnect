@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPEC News — Campus Stories</title>
+
+  <style>
+    /* =========================================================
+       SPEC NEWS — ALL CSS IS INSIDE THIS FILE
+       ========================================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* ---------- VIDEO BACKGROUND ---------- */
+
+   .video-background { 
+  position: fixed; 
+  inset: 0; 
+  z-index: -10; 
+  overflow: hidden; 
+  background: #000; 
+} 
+
+.bg-video { 
+  position: absolute; 
+  inset: 0; 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  opacity: 0; 
+  transition: opacity 1.2s ease; 
+  filter: brightness(.65) contrast(1.08); 
+} 
+
+.bg-video.active { 
+  opacity: 1; 
+} 
+
+.video-overlay { 
+  position: absolute; 
+  inset: 0; 
+  background: 
+    radial-gradient(
+      circle at 50% 45%, 
+      transparent 0%, 
+      rgba(0,0,0,.10) 45%, 
+      rgba(0,0,0,.40) 100%
+    ), 
+    linear-gradient(
+      180deg, 
+      rgba(0,0,0,.15), 
+      rgba(0,0,0,.40)
+    ); 
+  pointer-events: none; 
+}
+    /* ---------- CURSOR ---------- */
+
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 50%;
+      transition:
+        width .25s ease,
+        height .25s ease,
+        background .25s ease,
+        border-color .25s ease;
+    }
+
+    body.cursor-hover .cursor-ring {
+      width: 70px;
+      height: 70px;
+      background: rgba(255,255,255,.08);
+      border-color: #fff;
+    }
+
+    /* ---------- NAV ---------- */
+
+    .nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 1500px);
+      height: 58px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 40px;
+      background: rgba(10,10,10,.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav-logo {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.72);
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ---------- COMMON ---------- */
+
+    section {
+      position: relative;
+      width: min(94%, 1500px);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: clamp(48px, 8vw, 125px);
+      line-height: .82;
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .muted {
+      color: rgba(255,255,255,.52);
+    }
+
+    /* ---------- HERO ---------- */
+
+    .hero {
+      min-height: 100vh;
+      padding: 130px 4vw 70px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .hero-left {
+      max-width: 820px;
+    }
+
+    .hero-kicker {
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      margin-bottom: 35px;
+    }
+
+    .hero-title {
+      font-size: clamp(60px, 9vw, 150px);
+      line-height: .79;
+      letter-spacing: -.075em;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      color: rgba(255,255,255,.38);
+    }
+
+    .hero-description {
+      max-width: 670px;
+      margin-top: 34px;
+      color: rgba(255,255,255,.62);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .scroll-info {
+      margin-top: 65px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: rgba(255,255,255,.55);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 65px;
+      height: 1px;
+      background: rgba(255,255,255,.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 1px;
+      background: #fff;
+      animation: scrollLine 1.5s infinite ease-in-out;
+    }
+
+    @keyframes scrollLine {
+      0% { left: -25px; }
+      100% { left: 70px; }
+    }
+
+    /* ---------- LOGO BOX / CLUB INTRO ---------- */
+
+    .hero-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .logo-card {
+      width: min(100%, 560px);
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255,255,255,.09), transparent 48%),
+        rgba(8,8,8,.48);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s ease, box-shadow .4s ease;
+    }
+
+    .logo-card::before {
+      content: "";
+      position: absolute;
+      width: 75%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      transition: transform .7s ease;
+    }
+
+    .logo-card::after {
+      content: "";
+      position: absolute;
+      inset: 15%;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 50%;
+      transition: transform .7s ease;
+    }
+
+    .logo-card:hover {
+      transform: translateY(-10px) rotateX(3deg) rotateY(-4deg);
+      border-color: rgba(255,255,255,.55);
+      box-shadow: 0 35px 90px rgba(0,0,0,.55);
+    }
+
+    .logo-card:hover::before {
+      transform: scale(1.12) rotate(20deg);
+    }
+
+    .logo-card:hover::after {
+      transform: scale(.86) rotate(-25deg);
+    }
+
+    .spec-logo {
+      position: relative;
+      z-index: 2;
+      width: 65%;
+      max-width: 350px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 28px rgba(255,255,255,.2));
+      transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .4s ease;
+    }
+
+    .logo-card:hover .spec-logo {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 45px rgba(255,255,255,.38));
+    }
+
+    .logo-card-tag {
+      position: absolute;
+      z-index: 3;
+      left: 25px;
+      bottom: 22px;
+      font-size: 9px;
+      letter-spacing: .15em;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+    }
+
+    /* ---------- CLUB INTRO ---------- */
+
+    .intro {
+      min-height: 85vh;
+      padding: 120px 4vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .intro-copy {
+      max-width: 650px;
+    }
+
+    .intro-copy h2 {
+      font-size: clamp(50px, 7vw, 105px);
+      line-height: .86;
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+    }
+
+    .intro-copy p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(255,255,255,.58);
+      max-width: 600px;
+    }
+
+    .intro-points {
+      display: grid;
+      gap: 12px;
+    }
+
+    .intro-point {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      transition: padding .3s ease;
+    }
+
+    .intro-point:hover {
+      padding-left: 15px;
+    }
+
+    .intro-point strong {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .intro-point span {
+      color: rgba(255,255,255,.45);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    /* ---------- MEMBERS ---------- */
+
+    .members {
+      min-height: 100vh;
+      padding: 120px 3vw;
+    }
+
+    .members-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .members-heading p {
+      max-width: 390px;
+      color: rgba(255,255,255,.5);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .members-step {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      align-items: end;
+    }
+
+    .member-card {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(20,20,20,.7);
+      transition:
+        transform .45s cubic-bezier(.2,.8,.2,1),
+        border-color .3s ease,
+        box-shadow .3s ease;
+    }
+
+    /* Step-by-step effect */
+    .member-card:nth-child(1) { transform: translateY(80px); }
+    .member-card:nth-child(2) { transform: translateY(60px); }
+    .member-card:nth-child(3) { transform: translateY(40px); }
+    .member-card:nth-child(4) { transform: translateY(20px); }
+    .member-card:nth-child(5) { transform: translateY(0); }
+
+    .member-card:hover {
+      transform: translateY(-15px) scale(1.025) !important;
+      border-color: rgba(255,255,255,.75);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55);
+      z-index: 5;
+    }
+
+    .member-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease, filter .4s ease;
+      filter: grayscale(.35);
+    }
+
+    .member-card:hover .member-photo {
+      transform: scale(1.08);
+      filter: grayscale(0);
+    }
+
+    .member-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.9) 100%);
+    }
+
+    .member-info {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      z-index: 2;
+    }
+
+    .member-role {
+      font-size: 9px;
+      letter-spacing: .15em;
+      color: rgba(255,255,255,.55);
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .member-name {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+
+    /* ---------- SPEC TODAY ---------- */
+
+    .today {
+      min-height: 75vh;
+      padding: 140px 5vw;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .today-box {
+      width: min(900px, 100%);
+      padding: 90px 30px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 30px;
+      background: rgba(10,10,10,.42);
+      backdrop-filter: blur(18px);
+    }
+
+    .coming {
+      font-size: clamp(60px, 10vw, 150px);
+      font-weight: 900;
+      letter-spacing: -.08em;
+      line-height: .8;
+      text-transform: uppercase;
+    }
+
+    .today-box p {
+      margin-top: 35px;
+      color: rgba(255,255,255,.5);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+
+    /* ---------- ARCHIVE ---------- */
+
+    .archive {
+      padding: 150px 4vw;
+    }
+
+    .archive-heading {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 65px;
+    }
+
+    .archive-heading p {
+      max-width: 520px;
+      color: rgba(255,255,255,.5);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .archive-years {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .year-card {
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 26px;
+      padding: 30px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,.09), transparent 35%),
+        rgba(8,8,8,.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition:
+        transform .5s cubic-bezier(.2,.8,.2,1),
+        border-color .35s ease,
+        box-shadow .35s ease;
+    }
+
+    .year-card::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -130px;
+      bottom: -150px;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 50%;
+      transition: transform .7s ease;
+    }
+
+    .year-card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(255,255,255,.7);
+      box-shadow: 0 35px 90px rgba(0,0,0,.55);
+    }
+
+    .year-card:hover::before {
+      transform: scale(1.25) rotate(25deg);
+    }
+
+    .year-number {
+      color: rgba(255,255,255,.38);
+      font-size: 10px;
+      letter-spacing: .15em;
+    }
+
+    .year-title {
+      position: absolute;
+      left: 30px;
+      bottom: 70px;
+      font-size: clamp(80px, 12vw, 170px);
+      line-height: .75;
+      font-weight: 900;
+      letter-spacing: -.09em;
+    }
+
+    .year-subtitle {
+      position: absolute;
+      left: 30px;
+      bottom: 31px;
+      color: rgba(255,255,255,.45);
+      font-size: 9px;
+      letter-spacing: .15em;
+    }
+
+    .year-arrow {
+      position: absolute;
+      top: 28px;
+      right: 30px;
+      font-size: 30px;
+      transition: transform .3s ease;
+    }
+
+    .year-card:hover .year-arrow {
+      transform: translate(5px, -5px);
+    }
+
+    /* ---------- EVENTS ---------- */
+
+    .events {
+      padding: 120px 4vw;
+    }
+
+    .event-list {
+      margin-top: 60px;
+      border-top: 1px solid rgba(255,255,255,.16);
+    }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 180px;
+      gap: 30px;
+      padding: 30px 0;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+      transition: padding .3s ease, background .3s ease;
+    }
+
+    .event-row:hover {
+      padding-left: 18px;
+      padding-right: 18px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .event-number {
+      color: rgba(255,255,255,.4);
+      font-size: 12px;
+    }
+
+    .event-name {
+      font-size: clamp(22px, 3vw, 42px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .event-type {
+      text-align: right;
+      color: rgba(255,255,255,.45);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- CONTACT ---------- */
+
+    .contact {
+      min-height: 65vh;
+      padding: 140px 5vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact h2 {
+      font-size: clamp(55px, 10vw, 150px);
+      line-height: .8;
+      letter-spacing: -.08em;
+      text-transform: uppercase;
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 45px;
+      font-size: clamp(18px, 3vw, 30px);
+      color: rgba(255,255,255,.65);
+      border-bottom: 1px solid rgba(255,255,255,.35);
+      padding-bottom: 8px;
+      transition: color .25s ease;
+    }
+
+    .contact-email:hover {
+      color: #fff;
+    }
+
+    footer {
+      padding: 30px 5vw;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.35);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .contact-links {
+  width: min(850px, 100%);
+  margin-top: 55px;
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.contact-link {
+  display: grid;
+  grid-template-columns: 130px 1fr 40px;
+  align-items: center;
+  gap: 25px;
+  padding: 24px 5px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  transition: all .3s ease;
+}
+
+.contact-link:hover {
+  padding-left: 18px;
+  background: rgba(255,255,255,.03);
+}
+
+.contact-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: rgba(255,255,255,.4);
+}
+
+.contact-value {
+  font-size: 16px;
+  color: rgba(255,255,255,.72);
+  transition: color .3s ease;
+}
+
+.contact-link:hover .contact-value {
+  color: #fff;
+}
+
+.contact-arrow {
+  font-size: 22px;
+  text-align: right;
+  transition: transform .3s ease;
+}
+
+.contact-link:hover .contact-arrow {
+  transform: translate(5px, -5px);
+}
+
+@media (max-width: 600px) {
+  .contact-link {
+    grid-template-columns: 90px 1fr 25px;
+    gap: 12px;
+  }
+
+  .contact-value {
+    font-size: 13px;
+  }
+}
+
+    /* ---------- MOBILE ---------- */
+
+    @media (max-width: 900px) {
+      body {
+        cursor: auto;
+      }
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+
+      .nav {
+        width: 94%;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 8px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 120px;
+      }
+
+      .hero-right {
+        justify-content: center;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+      }
+
+      .archive-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .archive-years {
+        grid-template-columns: 1fr;
+      }
+
+
+      .members-step {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .member-card:nth-child(n) {
+        transform: none;
+      }
+
+      .member-card:last-child {
+        grid-column: span 2;
+        width: 50%;
+        justify-self: center;
+      }
+
+      .event-row {
+        grid-template-columns: 45px 1fr;
+      }
+
+      .event-type {
+        grid-column: 2;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        height: 52px;
+        padding: 0 15px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-left: 5vw;
+        padding-right: 5vw;
+      }
+
+      .hero-title {
+        font-size: 17vw;
+      }
+
+      .logo-card {
+        border-radius: 22px;
+      }
+
+      .members-step {
+        grid-template-columns: 1fr;
+      }
+
+      .member-card:last-child {
+        grid-column: auto;
+        width: 100%;
+      }
+
+      .member-card:nth-child(n) {
+        transform: none;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       BACKGROUND VIDEOS
+       Put your videos inside:
+       videos/video1.mp4
+       videos/video2.mp4
+       videos/video3.mp4
+
+       The site automatically plays them one after another.
+       Each video loops if it is the only available video.
+       ========================================================= -->
+  <div class="video-background" aria-hidden="true">
+    <video class="bg-video active" id="video1"
+      muted playsinline preload="auto">
+      <source src="videos/video1.mp4" type="video/mp4">
+    </video>
+
+    <video class="bg-video" id="video2"
+      muted playsinline preload="auto">
+      <source src="videos/video2.mp4" type="video/mp4">
+    </video>
+
+    <video class="bg-video" id="video3"
+      muted playsinline preload="auto">
+      <source src="videos/video3.mp4" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="#home" class="nav-logo hover-target">SPEC NEWS</a>
+
+    <div class="nav-links">
+      <a href="#today" class="hover-target">TODAY</a>
+      <a href="#events" class="hover-target">EVENTS</a>
+      <a href="#archive" class="hover-target">ARCHIVE</a>
+      <a href="#members" class="hover-target">MEMBERS</a>
+      <a href="#contact" class="hover-target">CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       01 — HERO
+       Left: club introduction
+       Right: ONLY the SPEC News logo box
+       ========================================================= -->
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="hero-left">
+        <div class="hero-kicker"> &nbsp; — &nbsp; ST. PETER'S ENGINEERING COLLEGE</div>
+
+        <h1 class="hero-title">
+          Campus<br>
+          Stories<br>
+          <span>deserve a<br>place.</span>
+        </h1>
+
+        <p class="hero-description">
+          SPEC News documents the moments, events and voices that shape
+          campus life. From daily updates to event coverage, we turn
+          campus moments into stories worth remembering.
+        </p>
+
+        <div class="scroll-info">
+          <div class="scroll-line"></div>
+          SCROLL DOWN — EXPLORE SPEC NEWS
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="logo-card hover-target">
+          <!-- CHANGE THIS ONLY IF YOUR LOGO FILE HAS A DIFFERENT NAME -->
+          <img
+            class="spec-logo"
+            src="images/spec-news-logo.png"
+            alt="SPEC News Logo"
+          />
+
+          <div class="logo-card-tag">ST. PETER'S ENGINEERING COLLEGE / SPEC NEWS</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================
+         02 — CLUB INTRODUCTION
+         Board members are BELOW this section.
+         ======================================================= -->
+    <section class="intro" id="intro">
+
+      <div class="intro-copy">
+        <div class="section-label"> CLUB INTRODUCTION</div>
+
+        <h2>
+          We cover<br>
+          campus life.
+        </h2>
+
+        <p>
+          SPEC News is the campus media platform of St. Peter's
+          Engineering College. We capture what happens around campus,
+          document events, highlight people and share the stories
+          students and faculty should know about.
+        </p>
+      </div>
+
+      <div class="intro-points">
+
+        <div class="intro-point hover-target">
+          <strong>SPEC Today</strong>
+          <span>What's happening around campus</span>
+        </div>
+
+        <div class="intro-point hover-target">
+          <strong>Event Documentation</strong>
+          <span>Coverage, moments and reviews</span>
+        </div>
+
+        <div class="intro-point hover-target">
+          <strong>Testimonials</strong>
+          <span>Student and faculty voices</span>
+        </div>
+
+        <div class="intro-point hover-target">
+          <strong>Visual Stories</strong>
+          <span>Photos, clips and campus moments</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         03 — MEMBERS
+         Square cards + step-by-step layout
+         Photos are added directly in /images/
+         ======================================================= -->
+    <section class="members" id="members">
+
+      <div class="members-heading">
+        <div>
+          <div class="section-label"> — THE PEOPLE BEHIND IT</div>
+          <h2 class="section-title">SPEC NEWS <br>TEAM.</h2>
+        </div>
+
+      
+      </div>
+
+      <div class="members-step">
+
+        <article class="member-card hover-target">
+          <img class="member-photo"
+               src="images/vishwanath.jpg"
+               alt="G. Vishwanath">
+          <div class="member-gradient"></div>
+          <div class="member-info">
+            <div class="member-role">PRESIDENT</div>
+            <div class="member-name">G. Vishwanadh</div>
+          </div>
+        </article>
+
+        <article class="member-card hover-target">
+          <img class="member-photo"
+               src="images/rishikesh.jpg"
+               alt="B. Rishikesh">
+          <div class="member-gradient"></div>
+          <div class="member-info">
+            <div class="member-role">SECRETARY</div>
+            <div class="member-name">B. Rishikesh</div>
+          </div>
+        </article>
+
+        <article class="member-card hover-target">
+          <img class="member-photo"
+               src="images/sri-vardhan-varma.jpg"
+               alt="B. Sri Vardhan Varma">
+          <div class="member-gradient"></div>
+          <div class="member-info">
+            <div class="member-role">CLUB ADMIN</div>
+            <div class="member-name">B. Sri Vardhan Varma</div>
+          </div>
+        </article>
+
+        <article class="member-card hover-target">
+          <img class="member-photo"
+               src="images/akkshith.jpg"
+               alt="Akkshith">
+          <div class="member-gradient"></div>
+          <div class="member-info">
+            <div class="member-role">BOARD MEMBER</div>
+            <div class="member-name">Akkshith</div>
+          </div>
+        </article>
+
+        <article class="member-card hover-target">
+          <img class="member-photo"
+               src="images/vishnu-vardhan.jpg"
+               alt="Vishnu Vardhan">
+          <div class="member-gradient"></div>
+          <div class="member-info">
+            <div class="member-role">BOARD MEMBER</div>
+            <div class="member-name">Vishnu Vardhan</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         ARCHIVE — 2025 / 2026
+         Each year opens its own page with January–December.
+         Add the Google Drive link for each month in that page.
+         ======================================================= -->
+    <section class="archive" id="archive">
+
+      <div class="section-label">ARCHIVE / EVENT FOOTAGE</div>
+
+      <div class="archive-heading">
+        <div>
+          <h2 class="section-title">OUR<br>ARCHIVE.</h2>
+        </div>
+        <p>
+          Browse the events and moments covered by SPEC News.
+          Select a year to open its monthly archive and add the
+          corresponding Google Drive footage/photos.
+        </p>
+      </div>
+
+      <div class="archive-years">
+
+        <a class="year-card hover-target" href="2025.html">
+          <div class="year-number">01</div>
+          <div class="year-title">2025</div>
+          <div class="year-subtitle">JAN — DEC / EVENT ARCHIVE</div>
+          <div class="year-arrow">↗</div>
+        </a>
+
+        <a class="year-card hover-target" href="2026.html">
+          <div class="year-number">02</div>
+          <div class="year-title">2026</div>
+          <div class="year-subtitle">JAN — DEC / EVENT ARCHIVE</div>
+          <div class="year-arrow">↗</div>
+        </a>
+
+      </div>
+    </section>
+
+  <!-- =======================================================
+     SPEC TODAY
+     Live updates will be integrated with the admin panel later.
+     ======================================================= -->
+
+<section class="today" id="today">
+
+  <div class="today-box hover-target">
+
+    <div class="section-label">SPEC TODAY</div>
+
+    <div class="coming">
+      LIVE<br>
+      SOON.
+    </div>
+
+    <p class="today-description">
+      Live campus updates will appear here soon.
+      SPEC Today will bring you quick updates from around
+      St. Peter's Engineering College.
+    </p>
+
+  </div>
+
+</section>
+
+    <!-- EVENTS -->
+    <section class="events" id="events">
+
+      <div class="section-label">EVENTS / DOCUMENTATION</div>
+
+      <h2 class="section-title">
+        WHAT<br>WE COVER.
+      </h2>
+
+      <div class="event-list">
+
+        <div class="event-row hover-target">
+          <div class="event-number">01</div>
+          <div class="event-name">Campus Events DOCUMENTATION </div>
+          <div class="event-type">Coverage</div>
+        </div>
+
+        <div class="event-row hover-target">
+          <div class="event-number">02</div>
+          <div class="event-name">Student Activities</div>
+          <div class="event-type">Stories</div>
+        </div>
+
+        <div class="event-row hover-target">
+          <div class="event-number">03</div>
+          <div class="event-name">College Moments</div>
+          <div class="event-type">Visuals</div>
+        </div>
+
+        <div class="event-row hover-target">
+          <div class="event-number">04</div>
+          <div class="event-name">Voices & Testimonials</div>
+          <div class="event-type">Interviews</div>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- CONTACT -->
+<section class="contact" id="contact">
+
+  <div class="section-label">CONTACT</div>
+
+  <h2>CONTACT US</h2>
+
+  <div class="contact-links">
+
+    <a
+      class="contact-link hover-target"
+      href="mailto:specnews@stpetershyd.com"
+    >
+      <span class="contact-label">EMAIL</span>
+      <span class="contact-value">specnews@stpetershyd.com</span>
+      <span class="contact-arrow">↗</span>
+    </a>
+
+    <a
+      class="contact-link hover-target"
+      href="https://www.instagram.com/spec_news.official/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="contact-label">INSTAGRAM</span>
+      <span class="contact-value">@spec_news.official</span>
+      <span class="contact-arrow">↗</span>
+    </a>
+
+    <a
+      class="contact-link hover-target"
+      href="https://whatsapp.com/channel/0029Vb8XVo90AgWHLo4aAk3E"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="contact-label">WHATSAPP</span>
+      <span class="contact-value">SPEC News Channel</span>
+      <span class="contact-arrow">↗</span>
+    </a>
+
+  </div>
+
+</section>
+
+  </main>
+
+  <footer>
+    <span>SPEC NEWS — ST. PETER'S ENGINEERING COLLEGE</span>
+    <span>Campus Stories / 2026</span>
+  </footer>
+
+  <script>
+    /* =========================================================
+       SPEC NEWS JAVASCRIPT
+       ========================================================= */
+
+    /* ---------- CURSOR ---------- */
+
+    const cursorDot = document.querySelector(".cursor-dot");
+    const cursorRing = document.querySelector(".cursor-ring");
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      cursorDot.style.left = mouseX + "px";
+      cursorDot.style.top = mouseY + "px";
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.14;
+      ringY += (mouseY - ringY) * 0.14;
+
+      cursorRing.style.left = ringX + "px";
+      cursorRing.style.top = ringY + "px";
+
+      requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+    document.querySelectorAll(".hover-target").forEach((element) => {
+      element.addEventListener("mouseenter", () => {
+        document.body.classList.add("cursor-hover");
+      });
+
+      element.addEventListener("mouseleave", () => {
+        document.body.classList.remove("cursor-hover");
+      });
+    });
+
+    /* ---------- BACKGROUND VIDEO PLAYLIST ---------- */
+
+    const videos = [
+      document.getElementById("video1"),
+      document.getElementById("video2"),
+      document.getElementById("video3")
+    ];
+
+    let currentVideo = 0;
+
+    function activateVideo(index) {
+      videos.forEach((video, i) => {
+        video.classList.toggle("active", i === index);
+        video.pause();
+
+        if (i !== index) {
+          video.currentTime = 0;
+        }
+      });
+
+      const video = videos[index];
+
+      video.muted = true;
+      video.playsInline = true;
+
+      const playPromise = video.play();
+
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          /*
+            Browsers normally allow muted autoplay.
+            If a browser blocks it, the first pointer interaction
+            will try again below.
+          */
+        });
+      }
+    }
+
+    videos.forEach((video, index) => {
+
+      video.addEventListener("ended", () => {
+        currentVideo = (index + 1) % videos.length;
+
+        /*
+          If the next video does not exist / has a bad path,
+          the browser can still continue trying the playlist.
+        */
+        activateVideo(currentVideo);
+      });
+
+      video.addEventListener("error", () => {
+        /*
+          Skip a missing video instead of breaking the background.
+        */
+        if (index === currentVideo) {
+          currentVideo = (currentVideo + 1) % videos.length;
+          activateVideo(currentVideo);
+        }
+      });
+    });
+
+    /*
+      Start immediately.
+    */
+    activateVideo(0);
+
+    /*
+      Some browsers need an interaction before allowing playback.
+      Any click/touch will retry the current video.
+    */
+    function restartBackgroundVideo() {
+      const active = videos[currentVideo];
+
+      if (active.paused) {
+        active.muted = true;
+        active.play().catch(() => {});
+      }
+    }
+
+    window.addEventListener("click", restartBackgroundVideo, { once: true });
+    window.addEventListener("touchstart", restartBackgroundVideo, { once: true });
+
+    /*
+      If you only have 2 videos right now, simply leave video3.mp4
+      missing. The error handler will skip it and continue.
+    */
+
+    /* ---------- ACTIVE NAV LINK ---------- */
+
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          navLinks.forEach((link) => {
+            link.style.color = "rgba(255,255,255,.72)";
+
+            if (link.getAttribute("href") === "#" + entry.target.id) {
+              link.style.color = "#fff";
+            }
+          });
+        });
+      },
+      { threshold: 0.45 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+
+</body>
+</html>
